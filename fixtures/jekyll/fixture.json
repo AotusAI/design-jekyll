@@ -14,5 +14,19 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "Gemfile": "source 'https://rubygems.org'\ngem 'jekyll', '~> 4.3'\n",
+    "_config.yml": "title: Acme\n",
+    "_includes/header.html": "<header class=\"site-header\">Jekyll header text</header>\n",
+    "_layouts/default.html": "<body>\n  {% include header.html %}\n  {{ content }}\n</body>\n",
+    "assets/images/logo.svg": "<svg xmlns=\"http://www.w3.org/2000/svg\"/>\n",
+    "index.html": "---\nlayout: default\n---\n<h1 class=\"hero\">Jekyll home headline</h1>\n"
+  },
+  "production": {
+    "_site/index.html": "<h1 class=\"hero\">Jekyll home headline</h1>\n"
+  },
+  "rendered": {
+    "index.html": "<body><header id=\"header\" class=\"site-header\">Jekyll header text</header><h1 id=\"title\" class=\"hero\">Jekyll home headline</h1></body>\n"
+  }
 }
