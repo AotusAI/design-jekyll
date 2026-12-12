@@ -1,0 +1,93 @@
+{
+  "id": "jekyll",
+  "name": "Jekyll",
+  "version": "1.0.0",
+  "tier": 3,
+  "beats": [
+    "html-tailwind"
+  ],
+  "description": "Jekyll sites, including GitHub Pages.",
+  "detect": {
+    "files": [
+      "_config.yml",
+      "_layouts/*.html",
+      "_includes/*.html",
+      "_posts/**"
+    ],
+    "gems": [
+      "jekyll",
+      "github-pages"
+    ],
+    "requireFiles": [
+      "_config.yml"
+    ],
+    "weights": {
+      "file": 0.25,
+      "dep": 0.5
+    }
+  },
+  "devServer": {
+    "command": "bundle exec jekyll serve --livereload",
+    "url": "http://localhost:4000",
+    "timeoutSec": 90
+  },
+  "mapping": [
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "_includes/**/*.html"
+    ],
+    "exclude": [],
+    "kind": "jekyll-include"
+  },
+  "styling": [
+    {
+      "glob": "*.html",
+      "kind": "template-class"
+    },
+    {
+      "glob": "*.scss",
+      "kind": "scss"
+    }
+  ],
+  "tokenSinks": [
+    {
+      "kind": "scss-vars",
+      "path": "_sass/_variables.scss"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "bundle exec jekyll build"
+    ],
+    "outputGlobs": [
+      "_site/**/*.{html,js,css}"
+    ]
+  },
+  "promote": {
+    "routeFile": "{kebab}.html",
+    "indexFile": "index.html",
+    "componentFile": "_includes/{kebab}.html",
+    "assetDir": "assets/images/",
+    "assetUrl": "{{ '/assets/images/{file}' | relative_url }}",
+    "fontDir": "assets/fonts/",
+    "fontInstall": "font-face",
+    "fontCss": "assets/css/fonts.css",
+    "motion": "css",
+    "rules": "Write a page with front matter (layout: default, permalink: /{kebab}/). Reuse components from components.json."
+  },
+  "readOnly": [
+    {
+      "glob": "_site/**",
+      "message": "Build output is generated."
+    },
+    {
+      "glob": "vendor/**",
+      "message": "Dependencies are never edited."
+    }
+  ],
+  "editRulesFile": "skills/jekyll-design/SKILL.md"
+}

@@ -1,0 +1,18 @@
+{
+  "adapter": "jekyll",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "header",
+          "expect": "_includes/header.html:1"
+        },
+        {
+          "id": "title",
+          "expect": "index.html:4"
+        }
+      ]
+    }
+  ]
+}
